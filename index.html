@@ -374,8 +374,9 @@ function openProduct(id){
  let options="";
  if(sizes.length){options+='<div class="option-group"><div class="option-heading">Escolha o tamanho <small>Obrigatório</small></div><div class="option-list">'+sizes.map(function(size,index){return '<label class="option-choice"><span><input type="radio" name="productSize" value="'+index+'" '+(index===0?"checked":"")+'>'+escapeHTML(size.name)+'</span><b>'+(size.price?"+ "+money(size.price):"Incluso")+'</b></label>';}).join("")+'</div></div>';}
  if(product.extras&&product.extras.length){options+='<div class="option-group"><div class="option-heading">Deixe do seu jeito <small>Opcional</small></div><div class="option-list">'+product.extras.map(function(extra,index){return '<label class="option-choice"><span><input type="checkbox" name="productExtra" value="'+index+'">'+escapeHTML(extra.name)+'</span><b>+ '+money(extra.price)+'</b></label>';}).join("")+'</div></div>';}
- $("productDialogContent").innerHTML='<img class="dialog-image" src="'+product.image+'" alt="'+escapeHTML(product.name)+'"><div class="dialog-body"><div class="dialog-title-row"><h2 class="dialog-title" id="dialogTitle">'+escapeHTML(product.name)+'</h2><span class="dialog-price" id="dialogPrice">'+money(product.price)+'</span></div><p class="dialog-description">'+escapeHTML(product.description)+'</p>'+options+'<div class="dialog-actions"><div class="stepper"><button type="button" id="dialogMinus" aria-label="Diminuir quantidade">−</button><b id="dialogQty">1</b><button type="button" id="dialogPlus" aria-label="Aumentar quantidade">+</button></div><button class="button" type="button" id="addConfigured">Adicionar · '+money(product.price)+'</button></div></div>';
+ $("productDialogContent").innerHTML='<img class="dialog-image" src="'+product.image+'" alt="'+escapeHTML(product.name)+'"><div class="dialog-body"><div class="dialog-title-row"><h2 class="dialog-title" id="dialogTitle">'+escapeHTML(product.name)+'</h2><button class="close-button" type="button" id="closeProduct" aria-label="Fechar detalhes">×</button><span class="dialog-price" id="dialogPrice">'+money(product.price)+'</span></div><p class="dialog-description">'+escapeHTML(product.description)+'</p>'+options+'<div class="dialog-actions"><div class="stepper"><button type="button" id="dialogMinus" aria-label="Diminuir quantidade">−</button><b id="dialogQty">1</b><button type="button" id="dialogPlus" aria-label="Aumentar quantidade">+</button></div><button class="button" type="button" id="addConfigured">Adicionar · '+money(product.price)+'</button></div></div>';
  $("productDialog").classList.add("open");document.body.classList.add("locked");
+ $("closeProduct").addEventListener("click",function(){closeDialog("productDialog");});
  $("dialogMinus").addEventListener("click",function(){state.dialogQuantity=Math.max(1,state.dialogQuantity-1);updateDialogPrice();});
  $("dialogPlus").addEventListener("click",function(){state.dialogQuantity=Math.min(20,state.dialogQuantity+1);updateDialogPrice();});
  $("productDialogContent").onchange=function(event){if(event.target.name==="productSize"||event.target.name==="productExtra")updateDialogPrice();};
@@ -431,7 +432,7 @@ $("checkoutForm").addEventListener("submit",function(event){
   const url="https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(summary);
   window.open(url,"_blank","noopener,noreferrer");
   showToast("Resumo preparado no WhatsApp. Confirme o envio por lá.");
- }else{openPreview(summary);}
+ }else{closeCart();openPreview(summary);}
 });
 $("closePreview").addEventListener("click",function(){closeDialog("previewDialog");});
 $("previewDialog").addEventListener("click",function(event){if(event.target===$("previewDialog"))closeDialog("previewDialog");});
