@@ -277,7 +277,7 @@ textarea.field{min-height:58px;resize:vertical}
  <div class="wrap">
   <div class="footer-main">
    <div><a class="brand" href="#"><span class="brand-symbol">F27</span><span class="brand-copy"><strong>Forno 27</strong><small>Pizzaria artesanal</small></span></a><p class="footer-note">Uma experiência de cardápio digital criada pela Markter. Dados, produtos e valores são ilustrativos.</p></div>
-   <div class="footer-links"><a href="#cardapio">Cardápio</a><a href="#origem">Nossa cozinha</a><a href="#cardapio">Fazer pedido</a></div>
+   <div><div class="footer-links"><a href="#cardapio">Cardápio</a><a href="#origem">Nossa cozinha</a><a href="#cardapio">Fazer pedido</a></div><div class="footer-links" id="externalLinks" aria-label="Canais oficiais" style="margin-top:18px"></div></div>
   </div>
   <div class="footer-bottom"><span>© <span id="year"></span> Forno 27 · Projeto demonstrativo</span><span class="demo-label">EXPERIÊNCIA DIGITAL POR MARKTER</span></div>
  </div>
@@ -406,6 +406,12 @@ function addConfiguredProduct(){
 function updateQuantity(key,delta){
  const line=state.cart.find(function(item){return item.key===key;});if(!line)return;line.quantity+=delta;if(line.quantity<=0)state.cart=state.cart.filter(function(item){return item.key!==key;});renderCart();
 }
+function renderExternalLinks(){
+ const links=[];
+ if(/^\d{10,15}$/.test(String(CONFIG.whatsapp||"")))links.push({label:"WhatsApp",url:"https://wa.me/"+CONFIG.whatsapp});
+ [{label:"Delivery",url:CONFIG.deliveryUrl},{label:"iFood",url:CONFIG.ifoodUrl},{label:"Localização",url:CONFIG.locationUrl}].forEach(function(item){if(!item.url)return;try{const parsed=new URL(item.url);if(parsed.protocol==="https:"||parsed.protocol==="http:")links.push(item);}catch(error){}});
+ $("externalLinks").innerHTML=links.length?links.map(function(item){return '<a href="'+escapeHTML(item.url)+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(item.label)+' ↗</a>';}).join(""):'<span class="demo-label">Canais oficiais a configurar</span>';
+}
 function orderSummary(){
  const totals=cartTotals();const fulfillment=document.querySelector('input[name="fulfillment"]:checked')?.value||"retirada";
  const lines=state.cart.map(function(line){const detail=[line.size,line.extras.length?"Adicionais: "+line.extras.join(", "):""].filter(Boolean).join(" | ");return line.quantity+"x "+line.name+(detail?" ("+detail+")":"")+" — "+money(line.unitPrice*line.quantity);});
@@ -444,7 +450,7 @@ $("copyOrder").addEventListener("click",async function(){
 });
 document.addEventListener("keydown",function(event){if(event.key==="Escape"){closeCart();closeDialog("productDialog");closeDialog("previewDialog");}});
 $("year").textContent=new Date().getFullYear();
-renderProducts();renderCart();
+renderProducts();renderCart();renderExternalLinks();
 </script>
 </body>
 </html>
