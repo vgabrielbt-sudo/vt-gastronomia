@@ -1,31 +1,49 @@
 # VT Gastronomia
 
-Projeto demonstrativo e reutilizável da VT Sites para estabelecimentos do setor gastronômico.
+Demonstração de cardápio digital da Markter, construída em HTML, CSS e JavaScript puro. O projeto usa um estabelecimento fictício (Forno 27) para demonstrar uma experiência gastronômica coerente, com catálogo, personalização de produtos e montagem de pedidos.
 
-A proposta é reunir, em uma experiência digital adaptável, informações e caminhos de atendimento de restaurantes, pizzarias, hamburguerias, lancherias, cafeterias, confeitarias e outros negócios de alimentação. O cardápio e o fluxo de pedidos são funcionalidades do projeto — não o nome ou o limite do produto.
+## Publicação na Vercel
 
-## Publicar na Vercel
-1. Importe este repositório na Vercel.
-2. Framework Preset: **Other**.
-3. Build Command: deixe vazio.
-4. Output Directory: `.`.
-5. Deploy.
+O repositório é estático e não exige etapa de build:
 
-## Antes de adaptar para um estabelecimento
-- Produtos, descrições, imagens e preços atuais são ilustrativos.
-- Substitua pelos dados, identidade visual e fotos autorizados pelo estabelecimento.
-- Configure no objeto `CONFIG`, no fim de `index.html`, os canais oficiais:
-  - `whatsapp`: número com código do país e DDD, somente dígitos.
-  - `deliveryUrl`: link do delivery próprio, se houver.
-  - `ifoodUrl`: link da loja no iFood, se houver.
-  - `locationUrl`: link da localização.
-- Confirme todos os links e teste o fluxo antes de apresentar como versão final.
+- Framework Preset: **Other**
+- Build Command: vazio
+- Output Directory: `.`
+- Install Command: vazio
 
-## Recursos demonstrativos
-- Layout responsivo.
-- Categorias e apresentação de produtos.
-- Carrinho com quantidades e total.
-- Resumo do pedido com nome e observações.
-- Atalhos para os canais de atendimento configurados.
+A integração Git da Vercel pode publicar automaticamente os commits enviados à branch de produção.
 
-Feito pela **VT Sites**.
+## Adaptar para um estabelecimento
+
+Os dados do estabelecimento e os canais de atendimento ficam no objeto `CONFIG`, no início do script de `index.html`:
+
+- `name`: nome usado na mensagem do pedido.
+- `whatsapp`: telefone com DDI, DDD e número, somente dígitos (ex.: `5551999999999`). Sem número válido, o site entra em modo de demonstração e não afirma que o pedido foi enviado.
+- `deliveryFee`: taxa numérica em reais ou `null` quando o valor for combinado com o estabelecimento.
+- `deliveryUrl`, `ifoodUrl` e `locationUrl`: links opcionais para canais externos.
+
+Os produtos ficam no array `PRODUCTS`. Cada item pode definir:
+
+- `id`, `category`, `name`, `description`, `price`, `badge` e `image`.
+- `featured`: destaca o produto no catálogo.
+- `sizes`: opções de tamanho com acréscimo de preço.
+- `extras`: adicionais opcionais com seus preços.
+
+Categorias aceitas na demonstração: `pizzas`, `entradas`, `bebidas` e `sobremesas`. Para outro segmento, atualize os produtos, categorias e textos mantendo o mesmo formato de dados.
+
+## Funcionalidades
+
+- Busca textual e filtros por categoria.
+- Detalhes do produto, tamanhos e adicionais configuráveis.
+- Carrinho com itens personalizados, quantidades e cálculo de subtotal.
+- Persistência local do carrinho no navegador.
+- Identificação do cliente, retirada ou entrega, endereço obrigatório para entrega e observações.
+- Preparação do resumo para WhatsApp quando um número válido estiver configurado.
+- Modo de demonstração explícito, com visualização e cópia do resumo sem simular envio.
+- Layout responsivo e respeito a `prefers-reduced-motion`.
+
+## Limites da demonstração
+
+Não há backend, pagamento, gestão de estoque, cálculo automático de prazo/frete, armazenamento de pedidos ou confirmação de recebimento. O WhatsApp abre uma conversa com a mensagem preenchida; o cliente ainda precisa confirmar o envio no aplicativo. Dados e preços atuais são fictícios e devem ser substituídos antes de uso comercial real.
+
+Feito pela **Markter**.
