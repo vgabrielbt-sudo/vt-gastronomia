@@ -277,6 +277,26 @@ body{background:var(--bg)}
 @media(max-width:850px){.hero-video{height:390px}}
 @media(max-width:640px){.hero-video{height:280px}}
 
+
+/* Faixa editorial contínua */
+.ticker-strip{overflow:hidden;background:var(--red);color:#fff;border-block:1px solid var(--ink);transform:rotate(-1deg) scale(1.02);position:relative;z-index:3;padding:15px 0;margin:0}
+.ticker-track{display:flex;width:max-content;align-items:center;animation:tickerMove 34s linear infinite;white-space:nowrap}
+.ticker-track span{font:800 11px var(--sans);letter-spacing:.13em;text-transform:uppercase;padding-right:24px}
+.ticker-track i{font-style:normal;color:var(--gold);font-size:17px}
+@keyframes tickerMove{to{transform:translateX(-50%)}}
+.hero-actions{gap:0;align-items:stretch;border-top:1px solid rgba(255,255,255,.25);border-bottom:1px solid rgba(255,255,255,.25);width:max-content;max-width:100%;margin-top:34px}
+.hero-actions .button{border-radius:0;min-height:58px;padding-inline:23px;background:var(--gold);color:var(--ink);font-size:10px;letter-spacing:.04em}
+.hero-actions .button:hover{background:#f0d09d;box-shadow:none}
+.hero-actions .button.secondary{border:0;border-left:1px solid rgba(255,255,255,.25);background:transparent;color:#fff}
+.hero-actions .button.secondary:hover{background:rgba(255,255,255,.1)}
+.button-index{font-size:9px;color:var(--gold);letter-spacing:.1em}
+.checkout-section-title{margin:22px 0 9px;padding-top:13px;border-top:1px solid var(--line);font:700 16px var(--serif)}
+.field-grid{display:grid;grid-template-columns:.7fr 1.3fr;gap:10px}
+.preference-group .field{margin-bottom:10px}
+.preference-group .field-label{display:block;margin-top:12px}
+.ticker-track:hover{animation-play-state:paused}
+@media(max-width:640px){.ticker-strip{padding:12px 0}.ticker-track span{font-size:9px}.hero-actions{width:100%;display:grid;grid-template-columns:1fr 1fr}.hero-actions .button{padding-inline:9px;min-height:55px;font-size:9px}.hero-actions .button.secondary{border-left:1px solid rgba(255,255,255,.25)}.field-grid{grid-template-columns:1fr 1.3fr}}
+
 </style>
 </head>
 <body>
@@ -292,10 +312,10 @@ body{background:var(--bg)}
 <section class="hero">
  <div class="wrap hero-grid">
   <div class="hero-copy">
-   <div class="eyebrow">Feita com tempo. Servida com cuidado.</div>
+   
    <h1>O sabor de uma boa pizza <em>não tem atalho.</em></h1>
    <p>Massa de fermentação lenta, ingredientes escolhidos a dedo e combinações que respeitam o essencial: comer bem e aproveitar o momento.</p>
-   <div class="hero-actions"><a class="button" href="#cardapio">Explorar cardápio <span aria-hidden="true">→</span></a><a class="button secondary" href="#origem">Conheça a casa</a></div>
+   <div class="hero-actions"><a class="button" href="#cardapio">Ver pizzas e sabores <span aria-hidden="true">↗</span></a><a class="button secondary" href="#origem"><span class="button-index">01</span> Nossa cozinha</a></div>
    <div class="hero-note"><span></span> Cardápio demonstrativo · valores ilustrativos</div>
   </div>
   <div class="hero-visual">
@@ -304,13 +324,7 @@ body{background:var(--bg)}
   </div>
  </div>
 </section>
-<section class="trust-strip" aria-label="Diferenciais">
- <div class="wrap trust-inner">
-  <div class="trust-item"><span class="trust-icon">✳</span><span><strong>Massa artesanal</strong><small>Fermentação lenta</small></span></div>
-  <div class="trust-item"><span class="trust-icon">⌁</span><span><strong>Ingredientes frescos</strong><small>Seleção da casa</small></span></div>
-  <div class="trust-item"><span class="trust-icon">◷</span><span><strong>Feita na hora</strong><small>Do forno para você</small></span></div>
- </div>
-</section>
+<section class="ticker-strip" aria-label="Destaques da casa"><div class="ticker-track" aria-hidden="true"><span>✳ &nbsp; Massa de longa fermentação &nbsp; <i>✦</i> &nbsp;</span><span>✳ &nbsp; Ingredientes selecionados &nbsp; <i>✦</i> &nbsp;</span><span>✳ &nbsp; Pizza feita na hora &nbsp; <i>✦</i> &nbsp;</span><span>✳ &nbsp; Seu próximo sabor favorito &nbsp; <i>✦</i> &nbsp;</span><span>✳ &nbsp; Massa de longa fermentação &nbsp; <i>✦</i> &nbsp;</span><span>✳ &nbsp; Ingredientes selecionados &nbsp; <i>✦</i> &nbsp;</span><span>✳ &nbsp; Pizza feita na hora &nbsp; <i>✦</i> &nbsp;</span><span>✳ &nbsp; Seu próximo sabor favorito &nbsp; <i>✦</i> &nbsp;</span><span>✳ &nbsp; Massa de longa fermentação &nbsp; <i>✦</i> &nbsp;</span><span>✳ &nbsp; Ingredientes selecionados &nbsp; <i>✦</i> &nbsp;</span><span>✳ &nbsp; Pizza feita na hora &nbsp; <i>✦</i> &nbsp;</span><span>✳ &nbsp; Seu próximo sabor favorito &nbsp; <i>✦</i> &nbsp;</span></div></section>
 <section class="menu-section" id="cardapio">
  <div class="wrap">
   <div class="section-top"><div><div class="section-kicker">Escolha com calma</div><h2 class="section-title">Um bom motivo<br>para ficar à mesa.</h2></div><p class="section-intro">Pizzas, entradas e acompanhamentos preparados para compartilhar. Encontre seu próximo sabor favorito.</p></div>
@@ -351,13 +365,24 @@ body{background:var(--bg)}
   <div class="subtotal-row"><span>Subtotal</span><strong id="subtotal">R$ 0,00</strong></div>
   <div class="subtotal-row total"><span>Total dos produtos</span><strong id="total">R$ 0,00</strong></div>
   <p class="delivery-note" id="deliveryNote">Taxa de entrega, se houver, será confirmada pelo estabelecimento.</p>
-  <label class="field-label" for="customerName">Seu nome *</label><input class="field" id="customerName" name="customerName" placeholder="Como podemos chamar você?" autocomplete="name" required>
+  <div class="checkout-section-title">Seus dados</div>
+  <label class="field-label" for="customerName">Nome completo *</label><input class="field" id="customerName" name="customerName" placeholder="Nome e sobrenome" autocomplete="name" required>
+  <label class="field-label" for="customerPhone">WhatsApp para contato *</label><input class="field" id="customerPhone" name="customerPhone" type="tel" placeholder="(00) 00000-0000" autocomplete="tel" required>
+  <div class="checkout-section-title">Como você quer receber?</div>
   <div class="fulfillment" role="radiogroup" aria-label="Forma de recebimento">
    <label><input type="radio" name="fulfillment" value="retirada" checked> Retirada</label>
    <label><input type="radio" name="fulfillment" value="entrega"> Entrega</label>
   </div>
-  <div id="addressField" hidden><label class="field-label" for="customerAddress">Endereço para entrega *</label><input class="field" id="customerAddress" name="customerAddress" placeholder="Rua, número, bairro e complemento" autocomplete="street-address"></div>
-  <label class="field-label" for="customerNotes">Observações</label><textarea class="field" id="customerNotes" name="customerNotes" placeholder="Algum detalhe importante?"></textarea>
+  <div id="addressField" hidden>
+   <label class="field-label" for="customerAddress">Rua e avenida *</label><input class="field" id="customerAddress" name="customerAddress" placeholder="Nome da rua" autocomplete="address-line1">
+   <div class="field-grid"><div><label class="field-label" for="customerNumber">Número *</label><input class="field" id="customerNumber" placeholder="Nº" inputmode="numeric"></div><div><label class="field-label" for="customerNeighborhood">Bairro *</label><input class="field" id="customerNeighborhood" placeholder="Seu bairro" autocomplete="address-level3"></div></div>
+   <label class="field-label" for="customerComplement">Complemento</label><input class="field" id="customerComplement" placeholder="Apto, bloco, casa...">
+   <label class="field-label" for="customerReference">Ponto de referência</label><input class="field" id="customerReference" placeholder="Próximo a...">
+  </div>
+  <div class="checkout-section-title">Pagamento</div>
+  <label class="field-label" for="paymentMethod">Como prefere pagar?</label><select class="field" id="paymentMethod"><option value="Pix">Pix</option><option value="Dinheiro">Dinheiro</option><option value="Cartão de crédito">Cartão de crédito</option><option value="Cartão de débito">Cartão de débito</option></select>
+  <div id="changeField" hidden><label class="field-label" for="cashChange">Precisa de troco para quanto?</label><input class="field" id="cashChange" placeholder="Ex.: R$ 100,00" inputmode="decimal"></div>
+  <label class="field-label" for="customerNotes">Observações gerais</label><textarea class="field" id="customerNotes" name="customerNotes" placeholder="Instruções adicionais para a pizzaria..."></textarea>
   <button class="button" id="checkoutButton" type="submit">Gerar pedido <span aria-hidden="true">→</span></button>
   <p class="checkout-hint" id="checkoutHint">Demonstração: nenhum pedido será enviado até configurar o WhatsApp oficial.</p>
  </form>
@@ -418,7 +443,7 @@ function renderCart(){
  $("total").textContent=money(totals.total);
  $("deliveryNote").textContent=document.querySelector('input[name="fulfillment"]:checked')?.value==="entrega"?(typeof CONFIG.deliveryFee==="number"?"Taxa de entrega: "+money(CONFIG.deliveryFee):"Taxa de entrega a combinar com o estabelecimento."):"Retirada no local. Nenhuma taxa de entrega aplicada.";
  $("cartLines").innerHTML=state.cart.length?state.cart.map(function(line){
-  const details=[line.size,line.extras.length?line.extras.join(", "):""].filter(Boolean).join(" · ");
+  const details=[line.size,line.extras.length?"Adicionais: "+line.extras.join(", "):"",line.removeIngredients?"Sem: "+line.removeIngredients:"",line.itemNotes?"Preparo: "+line.itemNotes:""] .filter(Boolean).join(" · ");
   return '<div class="cart-line"><div><strong>'+escapeHTML(line.name)+'</strong><small>'+escapeHTML(details||"Item do cardápio")+'</small><div class="line-price">'+money(line.unitPrice*line.quantity)+'</div></div><div class="quantity"><button type="button" data-quantity="'+line.key+'" data-delta="-1" aria-label="Diminuir quantidade">−</button><b>'+line.quantity+'</b><button type="button" data-quantity="'+line.key+'" data-delta="1" aria-label="Aumentar quantidade">+</button></div></div>';
  }).join(""):'<div class="cart-empty">Seu pedido ainda está vazio.<br>Escolha um sabor no cardápio para começar.</div>';
  saveCart();
@@ -434,6 +459,7 @@ function openProduct(id){
  let options="";
  if(sizes.length){options+='<div class="option-group"><div class="option-heading">Escolha o tamanho <small>Obrigatório</small></div><div class="option-list">'+sizes.map(function(size,index){return '<label class="option-choice"><span><input type="radio" name="productSize" value="'+index+'" '+(index===0?"checked":"")+'>'+escapeHTML(size.name)+'</span><b>'+(size.price?"+ "+money(size.price):"Incluso")+'</b></label>';}).join("")+'</div></div>';}
  if(product.extras&&product.extras.length){options+='<div class="option-group"><div class="option-heading">Deixe do seu jeito <small>Opcional</small></div><div class="option-list">'+product.extras.map(function(extra,index){return '<label class="option-choice"><span><input type="checkbox" name="productExtra" value="'+index+'">'+escapeHTML(extra.name)+'</span><b>+ '+money(extra.price)+'</b></label>';}).join("")+'</div></div>';}
+ options+='<div class="option-group preference-group"><div class="option-heading">Ajustes do seu pedido <small>Opcional</small></div><label class="field-label" for="itemRemove">Quer retirar algum ingrediente?</label><input class="field" id="itemRemove" maxlength="120" placeholder="Ex.: sem cebola, sem azeitona"><label class="field-label" for="itemNotes">Alguma preferência no preparo?</label><textarea class="field" id="itemNotes" rows="2" maxlength="180" placeholder="Ex.: massa mais assada, cortar em 8 fatias..."></textarea></div>';
  $("productDialogContent").innerHTML='<img class="dialog-image" src="'+product.image+'" alt="'+escapeHTML(product.name)+'"><div class="dialog-body"><div class="dialog-title-row"><h2 class="dialog-title" id="dialogTitle">'+escapeHTML(product.name)+'</h2><button class="close-button" type="button" id="closeProduct" aria-label="Fechar detalhes">×</button><span class="dialog-price" id="dialogPrice">'+money(product.price)+'</span></div><p class="dialog-description">'+escapeHTML(product.description)+'</p>'+options+'<div class="dialog-actions"><div class="stepper"><button type="button" id="dialogMinus" aria-label="Diminuir quantidade">−</button><b id="dialogQty">1</b><button type="button" id="dialogPlus" aria-label="Aumentar quantidade">+</button></div><button class="button" type="button" id="addConfigured">Adicionar · '+money(product.price)+'</button></div></div>';
  $("productDialog").classList.add("open");document.body.classList.add("locked");
  $("closeProduct").addEventListener("click",function(){closeDialog("productDialog");});
@@ -457,10 +483,11 @@ function updateDialogPrice(){
 function addConfiguredProduct(){
  const product=state.selectedProduct;if(!product)return;const config=selectedConfiguration();
  const extrasNames=config.extras.map(function(item){return item.name;});const sizeName=config.size?config.size.name:"";
- const key=[product.id,sizeName,extrasNames.slice().sort().join("|")].join("::");
+ const removeIngredients=$("itemRemove").value.trim();const itemNotes=$("itemNotes").value.trim();
+ const key=[product.id,sizeName,extrasNames.slice().sort().join("|"),removeIngredients,itemNotes].join("::");
  const existing=state.cart.find(function(line){return line.key===key;});
  if(existing)existing.quantity=Math.min(99,existing.quantity+state.dialogQuantity);
- else state.cart.push({key:key,id:product.id,name:product.name,size:sizeName,extras:extrasNames,unitPrice:config.unitPrice,quantity:state.dialogQuantity});
+ else state.cart.push({key:key,id:product.id,name:product.name,size:sizeName,extras:extrasNames,removeIngredients:removeIngredients,itemNotes:itemNotes,unitPrice:config.unitPrice,quantity:state.dialogQuantity});
  renderCart();closeDialog("productDialog");showToast("Adicionado ao seu pedido");
 }
 function updateQuantity(key,delta){
@@ -474,8 +501,9 @@ function renderExternalLinks(){
 }
 function orderSummary(){
  const totals=cartTotals();const fulfillment=document.querySelector('input[name="fulfillment"]:checked')?.value||"retirada";
- const lines=state.cart.map(function(line){const detail=[line.size,line.extras.length?"Adicionais: "+line.extras.join(", "):""].filter(Boolean).join(" | ");return line.quantity+"x "+line.name+(detail?" ("+detail+")":"")+" — "+money(line.unitPrice*line.quantity);});
- return "PEDIDO — "+CONFIG.name.toUpperCase()+"\n\n"+lines.join("\n")+"\n\nSubtotal: "+money(totals.subtotal)+(fulfillment==="entrega"?"\nEntrega: "+(typeof CONFIG.deliveryFee==="number"?money(CONFIG.deliveryFee):"a combinar"):"\nRecebimento: Retirada no local")+"\nTotal: "+money(totals.total)+"\n\nCliente: "+$("customerName").value.trim()+"\n"+(fulfillment==="entrega"?"Endereço: "+$("customerAddress").value.trim()+"\n":"")+"Observações: "+($("customerNotes").value.trim()||"Nenhuma");
+ const lines=state.cart.map(function(line){const detail=[line.size,line.extras.length?"Adicionais: "+line.extras.join(", "):"",line.removeIngredients?"Retirar: "+line.removeIngredients:"",line.itemNotes?"Preparo: "+line.itemNotes:""] .filter(Boolean).join(" | ");return line.quantity+"x "+line.name+(detail?" ("+detail+")":"")+" — "+money(line.unitPrice*line.quantity);});
+ const address=fulfillment==="entrega"?"\nEndereço: "+[$("customerAddress").value.trim(),$("customerNumber").value.trim(),$("customerNeighborhood").value.trim(),$("customerComplement").value.trim(),$("customerReference").value.trim()?"Referência: "+$("customerReference").value.trim():""].filter(Boolean).join(", "):"";
+ return "PEDIDO — "+CONFIG.name.toUpperCase()+"\n\n"+lines.join("\n")+"\n\nSubtotal: "+money(totals.subtotal)+(fulfillment==="entrega"?"\nEntrega: "+(typeof CONFIG.deliveryFee==="number"?money(CONFIG.deliveryFee):"a combinar"):"\nRecebimento: Retirada no local")+"\nTotal: "+money(totals.total)+"\n\nCLIENTE\nNome: "+$("customerName").value.trim()+"\nWhatsApp: "+$("customerPhone").value.trim()+address+"\nPagamento: "+$("paymentMethod").value+($("paymentMethod").value==="Dinheiro"&&$("cashChange").value.trim()?"\nTroco para: "+$("cashChange").value.trim():"")+"\nObservações: "+($("customerNotes").value.trim()||"Nenhuma");
 }
 function openPreview(text){
  $("previewStatus").textContent="MODO DEMONSTRAÇÃO — o pedido foi montado, mas não foi enviado nem registrado. Configure um número oficial de WhatsApp para ativar o envio.";
@@ -486,13 +514,14 @@ $("search").addEventListener("input",function(event){state.query=event.target.va
 $("products").addEventListener("click",function(event){const button=event.target.closest("[data-product]");if(button)openProduct(button.dataset.product);});
 $("cartFab").addEventListener("click",openCart);$("closeCart").addEventListener("click",closeCart);$("scrim").addEventListener("click",closeCart);
 $("cartLines").addEventListener("click",function(event){const button=event.target.closest("[data-quantity]");if(button)updateQuantity(button.dataset.quantity,Number(button.dataset.delta));});
-document.querySelectorAll('input[name="fulfillment"]').forEach(function(input){input.addEventListener("change",function(){$("addressField").hidden=input.value!=="entrega";$("customerAddress").required=input.value==="entrega";renderCart();});});
+document.querySelectorAll('input[name="fulfillment"]').forEach(function(input){input.addEventListener("change",function(){$("addressField").hidden=input.value!=="entrega";$("customerAddress").required=input.value==="entrega";$("customerNumber").required=input.value==="entrega";$("customerNeighborhood").required=input.value==="entrega";renderCart();});});
 $("checkoutForm").addEventListener("submit",function(event){
  event.preventDefault();
  if(!state.cart.length){showToast("Adicione pelo menos um produto.");return;}
- const name=$("customerName").value.trim();const fulfillment=document.querySelector('input[name="fulfillment"]:checked')?.value||"retirada";const address=$("customerAddress").value.trim();
+ const name=$("customerName").value.trim();const phone=$("customerPhone").value.trim();const fulfillment=document.querySelector('input[name="fulfillment"]:checked')?.value||"retirada";const address=$("customerAddress").value.trim();
  if(!name){$("customerName").focus();showToast("Informe seu nome para continuar.");return;}
- if(fulfillment==="entrega"&&!address){$("customerAddress").focus();showToast("Informe o endereço de entrega.");return;}
+ if(!phone){$("customerPhone").focus();showToast("Informe um WhatsApp para contato.");return;}
+ if(fulfillment==="entrega"&&(!address||!$("customerNumber").value.trim()||!$("customerNeighborhood").value.trim())){$("customerAddress").focus();showToast("Complete rua, número e bairro para a entrega.");return;}
  const summary=orderSummary();
  if(CONFIG.whatsapp&&/^\d{10,15}$/.test(CONFIG.whatsapp)){
   const url="https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(summary);
@@ -500,6 +529,7 @@ $("checkoutForm").addEventListener("submit",function(event){
   showToast("Resumo preparado no WhatsApp. Confirme o envio por lá.");
  }else{closeCart();openPreview(summary);}
 });
+$("paymentMethod").addEventListener("change",function(){$("changeField").hidden=this.value!=="Dinheiro";});
 $("closePreview").addEventListener("click",function(){closeDialog("previewDialog");});
 $("previewDialog").addEventListener("click",function(event){if(event.target===$("previewDialog"))closeDialog("previewDialog");});
 $("productDialog").addEventListener("click",function(event){if(event.target===$("productDialog"))closeDialog("productDialog");});
