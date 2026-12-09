@@ -267,6 +267,16 @@ body{background:var(--bg)}
 @media(max-width:640px){.wrap,.hero-grid,.story-panel{width:calc(100% - 30px)}.announcement{padding-left:15px;font-size:8px}.nav{height:72px}.brand-symbol{width:39px;height:39px}.brand-copy strong{font-size:20px}.nav-action{padding:12px 11px;font-size:8px}.hero-grid{grid-template-columns:1fr;gap:28px;padding-block:43px 48px}.hero-copy{padding:10px 0 0 3px}.hero h1{max-width:100%;font-size:clamp(55px,15vw,83px);margin:24px -5px 18px 0}.hero-copy>p{max-width:330px;margin-left:3px;font-size:11px}.hero-actions{margin-left:3px;flex-wrap:wrap}.hero-note{margin:22px 0 0 3px}.hero-visual{margin:0 10px 0 16px;transform:rotate(1.7deg)}.hero-image{height:280px;box-shadow:8px 9px 0 var(--red)}.hero-visual:before{left:-12px;top:-13px;font-size:7px}.hero-stamp{right:-10px;bottom:-8px;width:93px;height:93px;font-size:14px}.trust-inner{min-height:74px}.trust-item{padding:11px 7px;gap:5px}.trust-icon{font-size:15px}.trust-item strong{font-size:8px}.trust-item small{font-size:7px}.menu-section{padding:86px 0 70px}.menu-section:before{top:31px;right:8px;font-size:8px}.section-top{display:block;margin-bottom:29px}.section-title{font-size:clamp(44px,12vw,62px)}.section-intro{margin:17px 12px 0 2px;font-size:10px;transform:rotate(-1deg)}.menu-tools{margin-bottom:15px}.search input{font-size:10px}.categories{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap}.category{padding:12px 14px;font-size:9px}.products{grid-template-columns:repeat(6,minmax(0,1fr));gap:30px 12px}.product-card,.product-card:nth-child(n){grid-column:span 3;margin:0}.product-card:nth-child(odd){margin-top:20px}.product-card:nth-child(3n){grid-column:span 4;margin-left:8%}.product-card:nth-child(3n+1){grid-column:span 5}.product-photo,.product-card:nth-child(n) .product-photo{height:190px;box-shadow:4px 5px 0 var(--gold)}.product-card:nth-child(3n) .product-photo{height:165px}.product-card:nth-child(3n+1) .product-photo{height:225px}.product-content{padding-top:13px}.product-name{font-size:18px}.product-rating{font-size:7px}.product-description{font-size:9px;line-height:1.5;margin:7px 0 11px}.product-bottom{padding-top:8px}.product-price{font-size:13px}.add-button{width:32px;height:32px}.story{padding-bottom:78px}.story-panel{grid-template-columns:1fr;gap:28px}.story-image{height:290px;min-height:0;box-shadow:-8px 9px 0 var(--red)}.story-copy{padding:5px 8px 0;transform:rotate(-.5deg)}.story-copy h2{font-size:clamp(43px,12vw,58px)}.story-copy p{font-size:10px}.footer-main{display:block}.footer-main>div+div{margin-top:27px}.footer-bottom{font-size:8px}.cart-fab{right:14px;bottom:14px;padding:9px 12px 9px 9px;font-size:9px}}
 @media(max-width:370px){.products{grid-template-columns:1fr}.product-card,.product-card:nth-child(n),.product-card:nth-child(3n),.product-card:nth-child(3n+1){grid-column:1;margin:0}.product-photo,.product-card:nth-child(n) .product-photo{height:235px}}
 
+
+/* Video hero: movimento contínuo, com os elementos editoriais por cima */
+.hero-visual{isolation:isolate}
+.hero-video{display:block;width:100%;height:480px;object-fit:cover;object-position:center;border-radius:2px;filter:saturate(1.12) contrast(1.04)}
+.hero-visual .hero-video{position:relative;z-index:1}
+.hero-visual:before{z-index:3}
+.hero-stamp{z-index:4}
+@media(max-width:850px){.hero-video{height:390px}}
+@media(max-width:640px){.hero-video{height:280px}}
+
 </style>
 </head>
 <body>
@@ -289,7 +299,7 @@ body{background:var(--bg)}
    <div class="hero-note"><span></span> Cardápio demonstrativo · valores ilustrativos</div>
   </div>
   <div class="hero-visual">
-   <img class="hero-image" src="https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=1400&q=88" alt="Pizza artesanal recém-assada com queijo e manjericão">
+   <video class="hero-image hero-video" autoplay muted loop playsinline preload="metadata" poster="https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=1400&q=88" aria-label="Pizza artesanal girando enquanto assa em forno a lenha"><source src="https://www.pexels.com/download/video/19120193/" type="video/mp4"></video>
    <div class="hero-stamp">Forno<br>aceso<small>DESDE SEMPRE</small></div>
   </div>
  </div>
