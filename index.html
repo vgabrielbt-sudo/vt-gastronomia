@@ -297,6 +297,65 @@ body{background:var(--bg)}
 .ticker-track:hover{animation-play-state:paused}
 @media(max-width:640px){.ticker-strip{padding:12px 0}.ticker-track span{font-size:9px}.hero-actions{width:100%;display:grid;grid-template-columns:1fr 1fr}.hero-actions .button{padding-inline:9px;min-height:55px;font-size:9px}.hero-actions .button.secondary{border-left:1px solid rgba(255,255,255,.25)}.field-grid{grid-template-columns:1fr 1.3fr}}
 
+
+/* IDENTIDADE FORNO 27 — vermelho tomate + verde manjericão */
+:root{--bg:#f2eee5;--paper:#fffaf1;--ink:#20231d;--muted:#706f64;--line:#ded8ca;--red:#c83d2b;--red-dark:#a92f20;--green:#344f3b;--green-dark:#263b2d;--gold:#e6bd58;--shadow:7px 9px 0 rgba(38,59,45,.10)}
+.announcement{background:var(--red)}
+.site-header{border-bottom-color:rgba(52,79,59,.3)}
+.brand-symbol{background:var(--red);color:#fff;border-color:var(--green)}
+.nav-action{background:var(--green);border-radius:3px;color:#fff}
+.nav-action:hover{background:var(--red)}
+.hero{background:var(--green-dark);color:#fff}
+.hero-copy .eyebrow,.section-kicker,.section-kicker+*{color:var(--red)}
+.hero h1 em{color:var(--gold)}
+.hero-copy>p{color:#e0e4da}
+.hero-note{color:#c4d0c2}.hero-note span{background:var(--red)}
+/* CTA principal forte + link editorial, sem dois botões iguais */
+.hero-actions{display:flex;align-items:center;justify-content:flex-start;gap:27px;width:auto;max-width:100%;margin:34px 0 0 8px;padding:0;border:0}
+.hero-actions .button{min-height:0;width:auto;padding:0;border:0;border-radius:0;text-transform:none;letter-spacing:0;font-size:12px;font-weight:800}
+.hero-actions .hero-primary{display:inline-flex;align-items:center;gap:18px;padding:9px 10px 9px 19px;background:var(--red);color:#fff;box-shadow:5px 5px 0 var(--gold);transition:transform .25s,background .2s,box-shadow .2s}
+.hero-actions .hero-primary:hover{transform:translate(2px,2px);background:var(--red-dark);box-shadow:2px 2px 0 var(--gold)}
+.cta-arrow{width:35px;height:35px;display:grid;place-items:center;background:var(--green);color:#fff;font-size:17px}
+.hero-actions .hero-secondary{display:inline-flex;align-items:center;gap:9px;background:transparent;color:#f4eee2;border-bottom:1px solid rgba(244,238,226,.55);padding:8px 0 7px;font-size:11px;font-weight:700}
+.hero-actions .hero-secondary span{color:var(--gold);font-size:16px;transition:transform .2s}
+.hero-actions .hero-secondary:hover{color:var(--gold);background:transparent}
+.hero-actions .hero-secondary:hover span{transform:translateX(4px)}
+.ticker-strip{background:var(--red);border-block:2px solid var(--green-dark)}
+.ticker-track i{color:#dce6d8}
+.section-kicker{color:var(--red)}
+.section-title{color:var(--green-dark)}
+.featured-label{color:var(--green)}
+.featured-label:after{background:var(--red)}
+.category{border-color:#c8d0c5;color:var(--green)}
+.category:hover{border-color:var(--red);color:var(--red)}
+.category.active{background:var(--green);border-color:var(--green);color:#fff}
+.product-card{background:var(--paper);border-color:#e0d9cb}
+.product-card:nth-child(3n+1) .product-badge{background:var(--red);color:#fff}
+.product-card:nth-child(3n+2) .product-badge{background:var(--green);color:#fff}
+.product-card:nth-child(3n) .product-badge{background:var(--gold);color:var(--ink)}
+.product-price{color:var(--green-dark)}
+.add-button{background:var(--green);color:#fff}
+.add-button:hover{background:var(--red)}
+.story-panel{background:var(--green);color:#fff}
+.story-copy p{color:#e1e7dd}
+.story-signature{color:var(--gold)}
+.story-copy .section-kicker{color:#f18a72}
+.footer{background:var(--green-dark)}
+.footer .brand-symbol{background:var(--red);color:#fff}
+.footer-links a:hover{color:var(--gold)}
+.cart-fab{background:var(--green);border-color:rgba(255,255,255,.2)}
+.cart-fab:hover{background:var(--red)}
+.cart-count{background:var(--red);color:#fff}
+.cart-total{color:#f3d77f}
+.checkout .button{background:var(--green)}
+.checkout .button:hover{background:var(--red)}
+.fulfillment input{accent-color:var(--green)}
+.dialog .button,.add-button{background:var(--green)}
+.dialog .button:hover{background:var(--red)}
+.search input:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(52,79,59,.13)}
+:focus-visible{outline-color:var(--red)}
+@media(max-width:640px){.hero-actions{display:flex;align-items:flex-start;flex-direction:column;gap:16px;margin:27px 0 0 8px;width:auto}.hero-actions .hero-primary{min-height:53px;padding:8px 9px 8px 16px}.hero-actions .hero-secondary{font-size:11px}.cta-arrow{width:35px;height:35px}}
+
 </style>
 </head>
 <body>
@@ -315,7 +374,7 @@ body{background:var(--bg)}
    
    <h1>O sabor de uma boa pizza <em>não tem atalho.</em></h1>
    <p>Massa de fermentação lenta, ingredientes escolhidos a dedo e combinações que respeitam o essencial: comer bem e aproveitar o momento.</p>
-   <div class="hero-actions"><a class="button" href="#cardapio">Ver pizzas e sabores <span aria-hidden="true">↗</span></a><a class="button secondary" href="#origem"><span class="button-index">01</span> Nossa cozinha</a></div>
+   <div class="hero-actions"><a class="button hero-primary" href="#cardapio"><span>Explorar cardápio</span><span class="cta-arrow" aria-hidden="true">↗</span></a><a class="button secondary hero-secondary" href="#origem">Conheça nossa cozinha <span aria-hidden="true">→</span></a></div>
    <div class="hero-note"><span></span> Cardápio demonstrativo · valores ilustrativos</div>
   </div>
   <div class="hero-visual">
